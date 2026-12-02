@@ -13,8 +13,8 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -23,7 +23,7 @@ import java.util.Objects;
  * Error body produced by the Xero API gateway (authentication, authorisation and tenant checks).
  * Note the PascalCase property names.
  */
-@ApiModel(
+@Schema(
     description =
         "Error body produced by the Xero API gateway (authentication, authorisation and tenant"
             + " checks). Note the PascalCase property names.")
@@ -64,7 +64,7 @@ public class GatewayProblem {
    *
    * @return type
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * type
    *
@@ -99,7 +99,7 @@ public class GatewayProblem {
    *
    * @return title
    */
-  @ApiModelProperty(example = "Unauthorized", required = true, value = "")
+  @Schema(example = "Unauthorized", requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * title
    *
@@ -134,7 +134,7 @@ public class GatewayProblem {
    *
    * @return status
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * status
    *
@@ -169,7 +169,7 @@ public class GatewayProblem {
    *
    * @return detail
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * detail
    *
@@ -204,8 +204,8 @@ public class GatewayProblem {
    *
    * @return instance
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "The correlation ID of the request, also returned in the `Xero-Correlation-Id` header.")
   /**
    * The correlation ID of the request, also returned in the &#x60;Xero-Correlation-Id&#x60; header.
@@ -256,7 +256,7 @@ public class GatewayProblem {
    *
    * @return extensions
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * extensions
    *

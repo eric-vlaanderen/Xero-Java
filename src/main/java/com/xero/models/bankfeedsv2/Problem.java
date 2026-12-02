@@ -15,8 +15,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -25,7 +25,7 @@ import java.util.UUID;
  * whole. The &#x60;error&#x60; of an item result is an &#x60;ItemError&#x60;, which has the same
  * fields except &#x60;status&#x60;.
  */
-@ApiModel(
+@Schema(
     description =
         "An error. Served as `application/problem+json` when it describes the request as a whole."
             + " The `error` of an item result is an `ItemError`, which has the same fields except"
@@ -256,7 +256,7 @@ public class Problem {
    *
    * @return type
    */
-  @ApiModelProperty(value = "Identifies the error.")
+  @Schema(description = "Identifies the error.")
   /**
    * Identifies the error.
    *
@@ -297,8 +297,8 @@ public class Problem {
    *
    * @return subtype
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "Present only on a partial failure (a `partial-failure-*` `type`). Names the exact cause"
               + " within the `type`. Reading it is optional: the `type` alone fixes the recovery"
               + " action and which identifier fields are present, so branch on `type` and use"
@@ -343,7 +343,7 @@ public class Problem {
    *
    * @return title
    */
-  @ApiModelProperty(value = "A short human-readable summary of the error.")
+  @Schema(description = "A short human-readable summary of the error.")
   /**
    * A short human-readable summary of the error.
    *
@@ -382,8 +382,8 @@ public class Problem {
    *
    * @return status
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "The HTTP status this error corresponds to. It is the status of the response. An item"
               + " result does not repeat it in its `error`: read the item's `statusCode` instead. ")
   /**
@@ -424,7 +424,7 @@ public class Problem {
    *
    * @return detail
    */
-  @ApiModelProperty(value = "A human-readable explanation specific to this occurrence.")
+  @Schema(description = "A human-readable explanation specific to this occurrence.")
   /**
    * A human-readable explanation specific to this occurrence.
    *
@@ -473,8 +473,8 @@ public class Problem {
    *
    * @return accountId
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "Present only on a partial failure. The Xero Bank Account the item concerns. On"
               + " `partial-failure-new-account-creation`, the account that was created: connect it"
               + " through `POST /FeedConnections/ExistingAccount`. On"
@@ -539,8 +539,8 @@ public class Problem {
    *
    * @return accountName
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "Present only on a partial failure of type `partial-failure-new-account-creation` or"
               + " `partial-failure-new-account-existence-not-confirmed`. The name of the account"
               + " that was created, which is now taken; on"
@@ -604,8 +604,8 @@ public class Problem {
    *
    * @return connectionId
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "Present only on a partial failure. On `partial-failure-previous-connection-deletion`,"
               + " the previous connection on the account (removed, or being removed). On"
               + " `partial-failure-connection-creation`, the connection this request created or was"

@@ -13,7 +13,8 @@ package com.xero.models.bankfeedsv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 
 /** Pagination */
@@ -48,7 +49,7 @@ public class Pagination {
    *
    * @return page
    */
-  @ApiModelProperty(value = "The page returned, echoing the request.")
+  @Schema(description = "The page returned, echoing the request.")
   /**
    * The page returned, echoing the request.
    *
@@ -83,7 +84,7 @@ public class Pagination {
    *
    * @return pageCount
    */
-  @ApiModelProperty(value = "How many pages the collection spans in total.")
+  @Schema(description = "How many pages the collection spans in total.")
   /**
    * How many pages the collection spans in total.
    *
@@ -118,7 +119,7 @@ public class Pagination {
    *
    * @return pageSize
    */
-  @ApiModelProperty(value = "The page size used, echoing the request.")
+  @Schema(description = "The page size used, echoing the request.")
   /**
    * The page size used, echoing the request.
    *
@@ -155,8 +156,8 @@ public class Pagination {
    *
    * @return itemCount
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "How many Feed Connections are on this page. This is not the size of the whole"
               + " collection, which is not returned. ")
   /**

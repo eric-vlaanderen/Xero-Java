@@ -13,7 +13,8 @@ package com.xero.models.bankfeedsv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -54,9 +55,9 @@ public class ExistingAccountFeedConnectionsRequest {
    *
    * @return items
    */
-  @ApiModelProperty(
-      required = true,
-      value = "Between 1 and 50 Feed Connections to create. No element may be null.")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "Between 1 and 50 Feed Connections to create. No element may be null.")
   /**
    * Between 1 and 50 Feed Connections to create. No element may be null.
    *

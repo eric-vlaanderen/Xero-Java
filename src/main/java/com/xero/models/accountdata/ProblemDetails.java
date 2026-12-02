@@ -13,12 +13,12 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 
 /** Problem details for HTTP APIs, in the style of RFC 7807. */
-@ApiModel(description = "Problem details for HTTP APIs, in the style of RFC 7807.")
+@Schema(description = "Problem details for HTTP APIs, in the style of RFC 7807.")
 public class ProblemDetails {
   StringUtil util = new StringUtil();
 
@@ -53,7 +53,7 @@ public class ProblemDetails {
    *
    * @return type
    */
-  @ApiModelProperty(value = "URI reference identifying the problem type.")
+  @Schema(description = "URI reference identifying the problem type.")
   /**
    * URI reference identifying the problem type.
    *
@@ -88,7 +88,7 @@ public class ProblemDetails {
    *
    * @return title
    */
-  @ApiModelProperty(required = true, value = "Short, human-readable summary.")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "Short, human-readable summary.")
   /**
    * Short, human-readable summary.
    *
@@ -123,7 +123,7 @@ public class ProblemDetails {
    *
    * @return status
    */
-  @ApiModelProperty(required = true, value = "HTTP status code.")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "HTTP status code.")
   /**
    * HTTP status code.
    *
@@ -158,7 +158,7 @@ public class ProblemDetails {
    *
    * @return detail
    */
-  @ApiModelProperty(value = "Detailed explanation of the problem.")
+  @Schema(description = "Detailed explanation of the problem.")
   /**
    * Detailed explanation of the problem.
    *
@@ -193,7 +193,7 @@ public class ProblemDetails {
    *
    * @return instance
    */
-  @ApiModelProperty(value = "URI reference identifying the specific occurrence.")
+  @Schema(description = "URI reference identifying the specific occurrence.")
   /**
    * URI reference identifying the specific occurrence.
    *

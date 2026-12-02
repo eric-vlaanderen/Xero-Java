@@ -13,8 +13,8 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -22,7 +22,7 @@ import java.util.UUID;
  * The originating document/event for this transaction line. Always present; its fields are null
  * when the source is unknown.
  */
-@ApiModel(
+@Schema(
     description =
         "The originating document/event for this transaction line. Always present; its fields are"
             + " null when the source is unknown.")
@@ -63,7 +63,7 @@ public class LineSource {
    *
    * @return documentId
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * documentId
    *
@@ -98,7 +98,7 @@ public class LineSource {
    *
    * @return documentType
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * documentType
    *
@@ -133,7 +133,7 @@ public class LineSource {
    *
    * @return eventType
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * eventType
    *
@@ -168,7 +168,7 @@ public class LineSource {
    *
    * @return contactId
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * contactId
    *
@@ -203,7 +203,7 @@ public class LineSource {
    *
    * @return contactName
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * contactName
    *
@@ -238,7 +238,7 @@ public class LineSource {
    *
    * @return reference
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * reference
    *

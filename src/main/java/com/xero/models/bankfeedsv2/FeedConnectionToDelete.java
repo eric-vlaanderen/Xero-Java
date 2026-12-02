@@ -13,7 +13,8 @@ package com.xero.models.bankfeedsv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -44,9 +45,9 @@ public class FeedConnectionToDelete {
    *
    * @return id
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "The Feed Connection to terminate. Required; an all-zeros GUID is treated as though the"
               + " field were absent. `accountToken`, `accountType` and `country`, which V1 accepted"
               + " here, are not supported. ")

@@ -13,11 +13,12 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import org.threeten.bp.LocalDate;
+import java.time.LocalDate;
 
 /** AccountTransactionLine */
 public class AccountTransactionLine {
@@ -73,7 +74,7 @@ public class AccountTransactionLine {
    *
    * @return journalNumber
    */
-  @ApiModelProperty(required = true, value = "Unique journal number for this transaction.")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "Unique journal number for this transaction.")
   /**
    * Unique journal number for this transaction.
    *
@@ -108,7 +109,7 @@ public class AccountTransactionLine {
    *
    * @return journalDate
    */
-  @ApiModelProperty(required = true, value = "Accounting date of the transaction (YYYY-MM-DD).")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "Accounting date of the transaction (YYYY-MM-DD).")
   /**
    * Accounting date of the transaction (YYYY-MM-DD).
    *
@@ -143,9 +144,9 @@ public class AccountTransactionLine {
    *
    * @return description
    */
-  @ApiModelProperty(
-      required = true,
-      value = "Line description, falling back to the journal narration. Empty if neither is set.")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "Line description, falling back to the journal narration. Empty if neither is set.")
   /**
    * Line description, falling back to the journal narration. Empty if neither is set.
    *
@@ -180,7 +181,7 @@ public class AccountTransactionLine {
    *
    * @return account
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * account
    *
@@ -215,7 +216,7 @@ public class AccountTransactionLine {
    *
    * @return netAmount
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * netAmount
    *
@@ -250,8 +251,8 @@ public class AccountTransactionLine {
    *
    * @return signedNetAmount
    */
-  @ApiModelProperty(
-      value = "Net amount as a signed number (positive for debit, negative for credit).")
+  @Schema(
+      description = "Net amount as a signed number (positive for debit, negative for credit).")
   /**
    * Net amount as a signed number (positive for debit, negative for credit).
    *
@@ -286,7 +287,7 @@ public class AccountTransactionLine {
    *
    * @return taxAmount
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * taxAmount
    *
@@ -321,8 +322,8 @@ public class AccountTransactionLine {
    *
    * @return signedTaxAmount
    */
-  @ApiModelProperty(
-      value = "Tax amount as a signed number (positive for debit, negative for credit).")
+  @Schema(
+      description = "Tax amount as a signed number (positive for debit, negative for credit).")
   /**
    * Tax amount as a signed number (positive for debit, negative for credit).
    *
@@ -357,7 +358,7 @@ public class AccountTransactionLine {
    *
    * @return source
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * source
    *
@@ -392,7 +393,7 @@ public class AccountTransactionLine {
    *
    * @return taxRate
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * taxRate
    *
@@ -450,8 +451,8 @@ public class AccountTransactionLine {
    *
    * @return trackingCategories
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "Present only when `include=trackingCategories` was requested, and omitted otherwise."
               + " Keys are tracking category IDs (UUIDs); values describe the selected tracking"
               + " option. The object is empty when the line has no tracking. ")

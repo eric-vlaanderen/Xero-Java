@@ -13,13 +13,12 @@ package com.xero.models.bankfeedsv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Objects;
 import java.util.UUID;
 
 /** A Feed Connection as Xero records it. */
-@ApiModel(description = "A Feed Connection as Xero records it.")
+@Schema(description = "A Feed Connection as Xero records it.")
 public class FeedConnection {
   StringUtil util = new StringUtil();
 
@@ -63,7 +62,7 @@ public class FeedConnection {
    *
    * @return id
    */
-  @ApiModelProperty(value = "Xero's identifier for the Feed Connection.")
+  @Schema(description = "Xero's identifier for the Feed Connection.")
   /**
    * Xero&#39;s identifier for the Feed Connection.
    *
@@ -98,7 +97,7 @@ public class FeedConnection {
    *
    * @return accountToken
    */
-  @ApiModelProperty(value = "The financial institute's identifier for the account.")
+  @Schema(description = "The financial institute's identifier for the account.")
   /**
    * The financial institute&#39;s identifier for the account.
    *
@@ -133,7 +132,7 @@ public class FeedConnection {
    *
    * @return accountType
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * accountType
    *
@@ -168,7 +167,7 @@ public class FeedConnection {
    *
    * @return accountNumber
    */
-  @ApiModelProperty(value = "The account number the feed is connected to.")
+  @Schema(description = "The account number the feed is connected to.")
   /**
    * The account number the feed is connected to.
    *
@@ -203,7 +202,7 @@ public class FeedConnection {
    *
    * @return accountName
    */
-  @ApiModelProperty(value = "The name of the Xero Bank Account.")
+  @Schema(description = "The name of the Xero Bank Account.")
   /**
    * The name of the Xero Bank Account.
    *
@@ -238,7 +237,7 @@ public class FeedConnection {
    *
    * @return accountId
    */
-  @ApiModelProperty(value = "Xero's identifier for the Xero Bank Account.")
+  @Schema(description = "Xero's identifier for the Xero Bank Account.")
   /**
    * Xero&#39;s identifier for the Xero Bank Account.
    *
@@ -273,7 +272,7 @@ public class FeedConnection {
    *
    * @return currency
    */
-  @ApiModelProperty(value = "ISO-4217 currency code.")
+  @Schema(description = "ISO-4217 currency code.")
   /**
    * ISO-4217 currency code.
    *
@@ -308,7 +307,7 @@ public class FeedConnection {
    *
    * @return country
    */
-  @ApiModelProperty(value = "ISO-3166 alpha-2 country code.")
+  @Schema(description = "ISO-3166 alpha-2 country code.")
   /**
    * ISO-3166 alpha-2 country code.
    *

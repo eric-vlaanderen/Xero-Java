@@ -13,7 +13,8 @@ package com.xero.models.bankfeedsv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -55,9 +56,9 @@ public class DeleteFeedConnectionsRequest {
    *
    * @return items
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "Between 1 and 50 Feed Connections to terminate. No element may be null, and no"
               + " identifier may appear twice. ")
   /**

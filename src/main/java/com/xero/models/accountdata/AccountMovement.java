@@ -13,7 +13,8 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -67,7 +68,7 @@ public class AccountMovement {
    *
    * @return accountId
    */
-  @ApiModelProperty(required = true, value = "The account this movement is for.")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "The account this movement is for.")
   /**
    * The account this movement is for.
    *
@@ -102,7 +103,7 @@ public class AccountMovement {
    *
    * @return dateRange
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * dateRange
    *
@@ -137,9 +138,9 @@ public class AccountMovement {
    *
    * @return debits
    */
-  @ApiModelProperty(
-      required = true,
-      value = "Total debits posted to this account within the date range.")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "Total debits posted to this account within the date range.")
   /**
    * Total debits posted to this account within the date range.
    *
@@ -174,9 +175,9 @@ public class AccountMovement {
    *
    * @return credits
    */
-  @ApiModelProperty(
-      required = true,
-      value = "Total credits posted to this account within the date range.")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "Total credits posted to this account within the date range.")
   /**
    * Total credits posted to this account within the date range.
    *
@@ -211,7 +212,7 @@ public class AccountMovement {
    *
    * @return movement
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * movement
    *
@@ -246,9 +247,9 @@ public class AccountMovement {
    *
    * @return signedMovement
    */
-  @ApiModelProperty(
-      required = true,
-      value = "Movement as a signed number (positive for debit, negative for credit).")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "Movement as a signed number (positive for debit, negative for credit).")
   /**
    * Movement as a signed number (positive for debit, negative for credit).
    *
@@ -285,8 +286,8 @@ public class AccountMovement {
    *
    * @return taxDebits
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "Total tax debits within the date range. Omitted from the response when tax values are"
               + " not available.")
   /**
@@ -327,8 +328,8 @@ public class AccountMovement {
    *
    * @return taxCredits
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "Total tax credits within the date range. Omitted from the response when tax values are"
               + " not available.")
   /**
@@ -369,8 +370,8 @@ public class AccountMovement {
    *
    * @return signedTaxMovement
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "Tax movement as a signed number (positive for debit, negative for credit). Omitted from"
               + " the response when tax values are not available.")
   /**
@@ -409,7 +410,7 @@ public class AccountMovement {
    *
    * @return account
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * account
    *

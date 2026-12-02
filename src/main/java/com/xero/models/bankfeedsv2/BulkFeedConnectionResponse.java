@@ -13,14 +13,14 @@ package com.xero.models.bankfeedsv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 /** One result per request item, in request order. */
-@ApiModel(description = "One result per request item, in request order.")
+@Schema(description = "One result per request item, in request order.")
 public class BulkFeedConnectionResponse {
   StringUtil util = new StringUtil();
 
@@ -57,7 +57,7 @@ public class BulkFeedConnectionResponse {
    *
    * @return items
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * items
    *

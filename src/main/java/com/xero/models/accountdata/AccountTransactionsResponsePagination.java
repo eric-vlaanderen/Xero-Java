@@ -13,12 +13,12 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 
 /** Pagination metadata. &#x60;null&#x60; on the last page, including when there are no results. */
-@ApiModel(
+@Schema(
     description =
         "Pagination metadata. `null` on the last page, including when there are no results.")
 public class AccountTransactionsResponsePagination {
@@ -46,7 +46,7 @@ public class AccountTransactionsResponsePagination {
    *
    * @return pageSize
    */
-  @ApiModelProperty(example = "200", required = true, value = "")
+  @Schema(example = "200", requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * pageSize
    *
@@ -83,10 +83,10 @@ public class AccountTransactionsResponsePagination {
    *
    * @return nextToken
    */
-  @ApiModelProperty(
+  @Schema(
       example = "ZXhhbXBsZS1jb250aW51YXRpb24tdG9rZW4",
-      required = true,
-      value =
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "Opaque continuation token for the next page. Send it as the `token` query parameter to"
               + " retrieve the next page.")
   /**

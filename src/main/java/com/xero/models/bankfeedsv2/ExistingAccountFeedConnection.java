@@ -13,7 +13,8 @@ package com.xero.models.bankfeedsv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -60,9 +61,9 @@ public class ExistingAccountFeedConnection {
    *
    * @return accountId
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "The Xero Bank Account to connect the feed to. Required. An all-zeros GUID is treated as"
               + " though the field were absent. ")
   /**
@@ -103,9 +104,9 @@ public class ExistingAccountFeedConnection {
    *
    * @return accountToken
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "The financial institute's identifier for the account. Must be unique within your"
               + " financial institute. Some financial institutes additionally constrain its format."
               + " ")
@@ -145,7 +146,7 @@ public class ExistingAccountFeedConnection {
    *
    * @return accountType
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * accountType
    *
@@ -182,9 +183,9 @@ public class ExistingAccountFeedConnection {
    *
    * @return currency
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "ISO-4217 currency code. Must match the currency of the Xero Bank Account named by"
               + " `accountId`, and must be a currency the Organisation has. ")
   /**
@@ -225,8 +226,8 @@ public class ExistingAccountFeedConnection {
    *
    * @return country
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "ISO-3166 alpha-2 country code. Required only when the Application supports multiple"
               + " regions. Talk to your Partner Manager to confirm whether this applies to you. ")
   /**
@@ -265,7 +266,7 @@ public class ExistingAccountFeedConnection {
    *
    * @return accountNumber
    */
-  @ApiModelProperty(value = "Ignored. Taken from the Xero Bank Account named by `accountId`.")
+  @Schema(description = "Ignored. Taken from the Xero Bank Account named by `accountId`.")
   /**
    * Ignored. Taken from the Xero Bank Account named by &#x60;accountId&#x60;.
    *
@@ -300,7 +301,7 @@ public class ExistingAccountFeedConnection {
    *
    * @return accountName
    */
-  @ApiModelProperty(value = "Ignored. Taken from the Xero Bank Account named by `accountId`.")
+  @Schema(description = "Ignored. Taken from the Xero Bank Account named by `accountId`.")
   /**
    * Ignored. Taken from the Xero Bank Account named by &#x60;accountId&#x60;.
    *

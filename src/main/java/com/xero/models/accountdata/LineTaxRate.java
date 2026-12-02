@@ -13,15 +13,15 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 
 /**
  * The tax rate applied to this transaction line. Always present; its fields are null when no tax
  * rate applies.
  */
-@ApiModel(
+@Schema(
     description =
         "The tax rate applied to this transaction line. Always present; its fields are null when no"
             + " tax rate applies.")
@@ -53,7 +53,7 @@ public class LineTaxRate {
    *
    * @return code
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * code
    *
@@ -88,7 +88,7 @@ public class LineTaxRate {
    *
    * @return name
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * name
    *
@@ -123,7 +123,7 @@ public class LineTaxRate {
    *
    * @return percentage
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * percentage
    *

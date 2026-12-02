@@ -13,7 +13,8 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -50,10 +51,10 @@ public class AccountTransactionsResponse {
    *
    * @return currencyCode
    */
-  @ApiModelProperty(
+  @Schema(
       example = "USD",
-      required = true,
-      value = "Organisation's base currency code (ISO 4217).")
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "Organisation's base currency code (ISO 4217).")
   /**
    * Organisation&#39;s base currency code (ISO 4217).
    *
@@ -90,10 +91,10 @@ public class AccountTransactionsResponse {
    *
    * @return maxJournalNumber
    */
-  @ApiModelProperty(
+  @Schema(
       example = "546",
-      required = true,
-      value =
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "Maximum journal number included in this result set. Captured at the first request and"
               + " held constant across all pages for consistency. ")
   /**
@@ -143,7 +144,7 @@ public class AccountTransactionsResponse {
    *
    * @return lines
    */
-  @ApiModelProperty(required = true, value = "Transaction lines for this page (max 200).")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "Transaction lines for this page (max 200).")
   /**
    * Transaction lines for this page (max 200).
    *
@@ -178,7 +179,7 @@ public class AccountTransactionsResponse {
    *
    * @return pagination
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * pagination
    *

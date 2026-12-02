@@ -13,12 +13,12 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 
 /** A single validation failure. */
-@ApiModel(description = "A single validation failure.")
+@Schema(description = "A single validation failure.")
 public class FieldProblem {
   StringUtil util = new StringUtil();
 
@@ -58,8 +58,8 @@ public class FieldProblem {
    *
    * @return fieldName
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "The name of the offending parameter, or an empty string when the failure is not tied to"
               + " one parameter.")
   /**
@@ -98,7 +98,7 @@ public class FieldProblem {
    *
    * @return type
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * type
    *
@@ -133,7 +133,7 @@ public class FieldProblem {
    *
    * @return title
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * title
    *
@@ -168,7 +168,7 @@ public class FieldProblem {
    *
    * @return status
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * status
    *
@@ -203,7 +203,7 @@ public class FieldProblem {
    *
    * @return detail
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * detail
    *
@@ -238,7 +238,7 @@ public class FieldProblem {
    *
    * @return instance
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * instance
    *

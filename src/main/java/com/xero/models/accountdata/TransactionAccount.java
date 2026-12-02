@@ -15,7 +15,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -172,7 +173,7 @@ public class TransactionAccount {
    *
    * @return id
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * id
    *
@@ -207,7 +208,7 @@ public class TransactionAccount {
    *
    * @return code
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * code
    *
@@ -242,7 +243,7 @@ public class TransactionAccount {
    *
    * @return name
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * name
    *
@@ -277,7 +278,7 @@ public class TransactionAccount {
    *
    * @return propertyClass
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * propertyClass
    *
@@ -314,9 +315,9 @@ public class TransactionAccount {
    *
    * @return type
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "Account type (e.g. `BANK`, `CURRENT`). Reported as `INVENTORY` for inventory asset"
               + " accounts, regardless of the account's underlying type. ")
   /**
@@ -355,7 +356,7 @@ public class TransactionAccount {
    *
    * @return status
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * status
    *
@@ -390,9 +391,9 @@ public class TransactionAccount {
    *
    * @return systemAccountCode
    */
-  @ApiModelProperty(
-      required = true,
-      value = "System account code, or `NONE` if the account has no system account code.")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "System account code, or `NONE` if the account has no system account code.")
   /**
    * System account code, or &#x60;NONE&#x60; if the account has no system account code.
    *

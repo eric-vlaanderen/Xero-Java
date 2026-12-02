@@ -13,14 +13,14 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 /** Returned with &#x60;400 Bad Request&#x60; when the request fails validation. */
-@ApiModel(description = "Returned with `400 Bad Request` when the request fails validation.")
+@Schema(description = "Returned with `400 Bad Request` when the request fails validation.")
 public class ValidationProblem {
   StringUtil util = new StringUtil();
 
@@ -58,7 +58,7 @@ public class ValidationProblem {
    *
    * @return type
    */
-  @ApiModelProperty(value = "URI reference identifying the problem type.")
+  @Schema(description = "URI reference identifying the problem type.")
   /**
    * URI reference identifying the problem type.
    *
@@ -93,7 +93,7 @@ public class ValidationProblem {
    *
    * @return title
    */
-  @ApiModelProperty(value = "Short, human-readable summary.")
+  @Schema(description = "Short, human-readable summary.")
   /**
    * Short, human-readable summary.
    *
@@ -128,7 +128,7 @@ public class ValidationProblem {
    *
    * @return status
    */
-  @ApiModelProperty(value = "HTTP status code.")
+  @Schema(description = "HTTP status code.")
   /**
    * HTTP status code.
    *
@@ -163,7 +163,7 @@ public class ValidationProblem {
    *
    * @return detail
    */
-  @ApiModelProperty(value = "Detailed explanation of the problem.")
+  @Schema(description = "Detailed explanation of the problem.")
   /**
    * Detailed explanation of the problem.
    *
@@ -198,7 +198,7 @@ public class ValidationProblem {
    *
    * @return instance
    */
-  @ApiModelProperty(value = "URI reference identifying the specific occurrence.")
+  @Schema(description = "URI reference identifying the specific occurrence.")
   /**
    * URI reference identifying the specific occurrence.
    *
@@ -247,7 +247,7 @@ public class ValidationProblem {
    *
    * @return fieldValidationErrors
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * fieldValidationErrors
    *

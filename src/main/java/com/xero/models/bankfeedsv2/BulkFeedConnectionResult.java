@@ -15,8 +15,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 import java.util.UUID;
 
@@ -30,7 +30,7 @@ import java.util.UUID;
  * &#x60;partial-failure-*&#x60; type is not a server fault to retry blindly. The item&#39;s
  * &#x60;error&#x60; does not repeat the number as &#x60;status&#x60;.
  */
-@ApiModel(
+@Schema(
     description =
         "The outcome for a single request item.  Read `status` rather than inferring the outcome"
             + " from the presence of `error`. On a termination an item can have both `SUCCESS` and"
@@ -144,8 +144,8 @@ public class BulkFeedConnectionResult {
    *
    * @return id
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "On a create, Xero's identifier for the new Feed Connection; absent when the item was"
               + " rejected, since nothing was created.  On a termination, the identifier supplied"
               + " in the request, echoed back; absent only when the item did not include a usable"
@@ -190,8 +190,8 @@ public class BulkFeedConnectionResult {
    *
    * @return accountToken
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "The `accountToken` supplied in the request, echoed back, including on a rejected item."
               + " Not returned on a termination. ")
   /**
@@ -252,8 +252,8 @@ public class BulkFeedConnectionResult {
    *
    * @return status
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "`SUCCESS` means the item reached the state the request asked for — on a create the"
               + " connection exists, on a termination it is gone, including the idempotent case"
               + " where it was already gone. `REJECTED` means nothing was written, or Xero"
@@ -338,8 +338,8 @@ public class BulkFeedConnectionResult {
    *
    * @return statusCode
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "The numeric status of this item: `201` on a created connection, `204` on a terminated or"
               + " already-absent one, a 4xx on a rejection, `500` on a partial failure or on a"
               + " rejection whose error is `internal-error` or `too-many-requests`. The response"
@@ -398,7 +398,7 @@ public class BulkFeedConnectionResult {
    *
    * @return error
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * error
    *

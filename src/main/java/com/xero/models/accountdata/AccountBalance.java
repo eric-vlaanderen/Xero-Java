@@ -13,10 +13,11 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 import java.util.UUID;
-import org.threeten.bp.LocalDate;
+import java.time.LocalDate;
 
 /** AccountBalance */
 public class AccountBalance {
@@ -53,7 +54,7 @@ public class AccountBalance {
    *
    * @return accountId
    */
-  @ApiModelProperty(required = true, value = "The account this balance is for.")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "The account this balance is for.")
   /**
    * The account this balance is for.
    *
@@ -88,7 +89,7 @@ public class AccountBalance {
    *
    * @return date
    */
-  @ApiModelProperty(required = true, value = "The date this balance applies to (YYYY-MM-DD).")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "The date this balance applies to (YYYY-MM-DD).")
   /**
    * The date this balance applies to (YYYY-MM-DD).
    *
@@ -123,7 +124,7 @@ public class AccountBalance {
    *
    * @return balance
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * balance
    *
@@ -158,9 +159,9 @@ public class AccountBalance {
    *
    * @return signedBalance
    */
-  @ApiModelProperty(
-      required = true,
-      value = "Balance as a signed number (positive for debit, negative for credit).")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "Balance as a signed number (positive for debit, negative for credit).")
   /**
    * Balance as a signed number (positive for debit, negative for credit).
    *
@@ -195,7 +196,7 @@ public class AccountBalance {
    *
    * @return account
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * account
    *

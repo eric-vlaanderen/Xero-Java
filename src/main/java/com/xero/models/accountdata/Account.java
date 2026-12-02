@@ -15,7 +15,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 
 /** Account */
@@ -168,7 +169,7 @@ public class Account {
    *
    * @return code
    */
-  @ApiModelProperty(value = "")
+  @Schema(description = "")
   /**
    * code
    *
@@ -203,7 +204,7 @@ public class Account {
    *
    * @return name
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * name
    *
@@ -238,7 +239,7 @@ public class Account {
    *
    * @return propertyClass
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * propertyClass
    *
@@ -275,9 +276,9 @@ public class Account {
    *
    * @return type
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "Account type (e.g. `BANK`, `CURRENT`). Reported as `INVENTORY` for inventory asset"
               + " accounts, regardless of the account's underlying type. ")
   /**
@@ -316,7 +317,7 @@ public class Account {
    *
    * @return status
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * status
    *
@@ -351,9 +352,9 @@ public class Account {
    *
    * @return systemAccountCode
    */
-  @ApiModelProperty(
-      required = true,
-      value = "System account code, or `NONE` if the account has no system account code.")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "System account code, or `NONE` if the account has no system account code.")
   /**
    * System account code, or &#x60;NONE&#x60; if the account has no system account code.
    *

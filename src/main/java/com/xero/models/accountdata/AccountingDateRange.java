@@ -13,9 +13,10 @@ package com.xero.models.accountdata;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
-import org.threeten.bp.LocalDate;
+import java.time.LocalDate;
 
 /** AccountingDateRange */
 public class AccountingDateRange {
@@ -43,7 +44,7 @@ public class AccountingDateRange {
    *
    * @return startDate
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * startDate
    *
@@ -78,7 +79,7 @@ public class AccountingDateRange {
    *
    * @return endDate
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * endDate
    *

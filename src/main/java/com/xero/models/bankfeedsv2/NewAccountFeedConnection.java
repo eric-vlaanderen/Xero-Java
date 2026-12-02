@@ -13,7 +13,8 @@ package com.xero.models.bankfeedsv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.xero.api.StringUtil;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import java.util.Objects;
 
 /** NewAccountFeedConnection */
@@ -56,9 +57,9 @@ public class NewAccountFeedConnection {
    *
    * @return accountToken
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "The financial institute's identifier for the account. Must be unique within your"
               + " financial institute. ")
   /**
@@ -97,7 +98,7 @@ public class NewAccountFeedConnection {
    *
    * @return accountType
    */
-  @ApiModelProperty(required = true, value = "")
+  @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "")
   /**
    * accountType
    *
@@ -136,9 +137,9 @@ public class NewAccountFeedConnection {
    *
    * @return accountNumber
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "The account number for the Xero Bank Account being created. Up to 40 characters when"
               + " `accountType` is `BANK`. When `accountType` is `CREDITCARD`, supply only the last"
               + " four digits, and digits only. ")
@@ -182,9 +183,9 @@ public class NewAccountFeedConnection {
    *
    * @return accountName
    */
-  @ApiModelProperty(
-      required = true,
-      value =
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description =
           "The name for the Xero Bank Account being created. Rejected if the Organisation already"
               + " has an account with this name. ")
   /**
@@ -223,9 +224,9 @@ public class NewAccountFeedConnection {
    *
    * @return currency
    */
-  @ApiModelProperty(
-      required = true,
-      value = "ISO-4217 currency code. Must be a currency the Organisation has.")
+  @Schema(
+      requiredMode = Schema.RequiredMode.REQUIRED,
+      description = "ISO-4217 currency code. Must be a currency the Organisation has.")
   /**
    * ISO-4217 currency code. Must be a currency the Organisation has.
    *
@@ -260,8 +261,8 @@ public class NewAccountFeedConnection {
    *
    * @return country
    */
-  @ApiModelProperty(
-      value =
+  @Schema(
+      description =
           "ISO-3166 alpha-2 country code. Required only when the Application supports multiple"
               + " regions. ")
   /**

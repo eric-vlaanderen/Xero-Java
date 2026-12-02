@@ -200,7 +200,7 @@ public class Budget {
    *
    * @return createdIn
    */
-  @ApiModelProperty(value = "The tool used to create the budget")
+  @Schema(description = "The tool used to create the budget")
   /**
    * The tool used to create the budget
    *
