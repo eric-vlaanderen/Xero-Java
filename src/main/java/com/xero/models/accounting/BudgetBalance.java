@@ -33,22 +33,16 @@ public class BudgetBalance {
     @JsonProperty("Amount")
     private Double amount;
 
-    @JsonProperty("UnitAmount")
-    private Double unitAmount;
-
-    @JsonProperty("Notes")
-    private String notes;
-
-    /**
-     * Period the amount applies to (e.g. “2019-08”)
-     *
-     * @param period String
-     * @return BudgetBalance
-     */
-    public BudgetBalance period(String period) {
-        this.period = period;
-        return this;
-    }
+  /**
+   * Period the amount applies to (e.g. “2019-08”)
+   *
+   * @param period String
+   * @return BudgetBalance
+   */
+  public BudgetBalance period(String period) {
+    this.period = period;
+    return this;
+  }
 
     /**
      * Period the amount applies to (e.g. “2019-08”)
@@ -128,95 +122,33 @@ public class BudgetBalance {
         this.amount = amount;
     }
 
-    /**
-     * Budgeted amount
-     *
-     * @param unitAmount Double
-     * @return BudgetBalance
-     */
-    public BudgetBalance unitAmount(Double unitAmount) {
-        this.unitAmount = unitAmount;
-        return this;
+  @Override
+  public boolean equals(java.lang.Object o) {
+    if (this == o) {
+      return true;
     }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    BudgetBalance budgetBalance = (BudgetBalance) o;
+    return Objects.equals(this.period, budgetBalance.period)
+        && Objects.equals(this.amount, budgetBalance.amount);
+  }
 
-    /**
-     * Budgeted amount
-     *
-     * @return unitAmount Double
-     */
-    @Schema(description = "Budgeted amount")
-    public Double getUnitAmount() {
-        return unitAmount;
-    }
+  @Override
+  public int hashCode() {
+    return Objects.hash(period, amount);
+  }
 
-    /**
-     * Budgeted amount
-     *
-     * @param unitAmount Double
-     */
-    public void setUnitAmount(Double unitAmount) {
-        this.unitAmount = unitAmount;
-    }
-
-    /**
-     * Any footnotes associated with this balance
-     *
-     * @param notes String
-     * @return BudgetBalance
-     */
-    public BudgetBalance notes(String notes) {
-        this.notes = notes;
-        return this;
-    }
-
-    /**
-     * Any footnotes associated with this balance
-     *
-     * @return notes String
-     */
-    @Schema(description = "Any footnotes associated with this balance")
-    public String getNotes() {
-        return notes;
-    }
-
-    /**
-     * Any footnotes associated with this balance
-     *
-     * @param notes String
-     */
-    public void setNotes(String notes) {
-        this.notes = notes;
-    }
-
-    @Override
-    public boolean equals(java.lang.Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        BudgetBalance budgetBalance = (BudgetBalance) o;
-        return Objects.equals(this.period, budgetBalance.period)
-            && Objects.equals(this.amount, budgetBalance.amount)
-            && Objects.equals(this.unitAmount, budgetBalance.unitAmount)
-            && Objects.equals(this.notes, budgetBalance.notes);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(period, amount, unitAmount, notes);
-    }
-
-    @Override
-    public String toString() {
-        return "class BudgetBalance {\n" +
-            "    period: " + toIndentedString(period) + "\n" +
-            "    amount: " + toIndentedString(amount) + "\n" +
-            "    unitAmount: " + toIndentedString(unitAmount) + "\n" +
-            "    notes: " + toIndentedString(notes) + "\n" +
-            "}";
-    }
+  @Override
+  public String toString() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("class BudgetBalance {\n");
+    sb.append("    period: ").append(toIndentedString(period)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+    sb.append("}");
+    return sb.toString();
+  }
 
     /**
      * Convert the given object to string with each line indented by 4 spaces (except the first line).
