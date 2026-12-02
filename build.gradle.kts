@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.github.xeroapi"
-version = "18.3.1"
+version = "18.3.1-local"
 description = "This is the official Java SDK for Xero API"
 
 repositories {
@@ -16,7 +16,7 @@ repositories {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(26)
+        languageVersion = JavaLanguageVersion.of(25)
     }
     withSourcesJar()
     withJavadocJar()
